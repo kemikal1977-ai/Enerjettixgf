@@ -1,0 +1,14 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --panel:hsla(200,65%,9%,0.6); --card:hsla(200,65%,10%,0.8); }
+body{ @apply text-ink; background:
+  radial-gradient(1200px 500px at 10% -10%, rgba(55,227,208,.15), transparent 70%),
+  radial-gradient(1000px 600px at 110% 10%, rgba(60,200,255,.10), transparent 60%),
+  linear-gradient(#05080f, #070d16 40%);
+}
+.container{ @apply w-[min(1100px,92%)] mx-auto }
+.btn{ @apply inline-block font-bold tracking-wide rounded-full px-4 py-2 text-[rgb(4,16,23)] shadow-glow; background:linear-gradient(90deg,#37e3d0,#3cc8ff); }
+.btn-ghost{ @apply border border-white/20 text-ink bg-transparent rounded-full px-4 py-2 }
+.card{ @apply rounded-2xl p-4 border border-white/10 shadow-lg; background: var(--card); }

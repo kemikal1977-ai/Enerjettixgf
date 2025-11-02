@@ -1,0 +1,34 @@
+
+// Prisma schema — Coaching edition
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model User {
+  id         String      @id @default(cuid())
+  email      String?     @unique
+  createdAt  DateTime    @default(now())
+  membership Membership?
+}
+
+model Plan {
+  id            String   @id @default(cuid())
+  name          String
+  stripePriceId String   @unique
+  priceCents    Int
+  interval      String   // 'month'
+  memberships   Membership[]
+}
+
+model Membership {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  user             User     @relation(fields: [userId], references: [id])
+  planId           String
+  plan             Plan     @relation(fields: [planId], references: [id])
+  status           String   // 'active' | 'canceled' | 'incomplete' | 'trialing' | 'past_due'
+  stripeCustomerId String?
+  stripeSubId      String?
+  currentPeriodEnd DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
